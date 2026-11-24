@@ -1,0 +1,7 @@
+Design the following circuit.
+
+Specification:
+{spec}
+
+Use exactly this module header:
+{header}

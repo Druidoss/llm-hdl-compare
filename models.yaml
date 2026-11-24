@@ -1,0 +1,87 @@
+# Model line-up, frozen 24 Nov 2026. Runner: Ollama 0.40.16 on Windows.
+# Conversions: llama.cpp (convert_hf_to_gguf.py -> f16 -> llama-quantize Q4_K_M).
+# Each import checked with `ollama show` (architecture + parameter count).
+
+models:
+  - name: qwen2.5-coder:7b
+    ollama_id: dae161e27b0e
+    role: pair A base (general coder)
+    base: Qwen2.5
+    params: 7.6B
+    source: Ollama library
+    quant: Q4_K_M
+    licence: Apache-2.0
+    thinking: false
+
+  - name: codev-r1-7b
+    ollama_id: b750e88794fa
+    role: pair A Verilog fine-tune
+    base: Qwen2.5 (qwen2)
+    params: 7.6B
+    source: hf zhuyaoyu/CodeV-R1 RL release (converted)   # TODO exact repo name from README
+    quant: Q4_K_M
+    licence: Apache-2.0 (derived from Qwen2.5)
+    thinking: false   # trained to reason; no visible think block with this template
+    note: authors recommend their own system prompt with <answer> tags; shared prompt used instead
+
+  - name: qwen3:8b
+    ollama_id: 500a1f067a9f
+    role: pair B base (general)
+    base: Qwen3
+    params: 8B
+    source: Ollama library
+    quant: Q4_K_M
+    licence: Apache-2.0
+    thinking: true
+
+  - name: siliconmind-v1-8b
+    ollama_id: f1ca75ea5748
+    role: pair B Verilog fine-tune
+    base: Qwen3
+    params: 8B
+    source: hf AS-SiliconMind/SiliconMind-V1-Qwen3-8B (converted)
+    quant: Q4_K_M
+    licence: Apache-2.0
+    thinking: true    # <think> then <answer>
+
+  - name: verithoughts-14b
+    ollama_id: 2de58537a57d
+    role: larger Verilog reasoning model
+    base: Qwen3
+    params: 14.8B
+    source: hf nyu-dice-lab/VeriThoughts-Reasoning-14B-Qwen3 (converted)
+    quant: Q4_K_M
+    licence: Apache-2.0
+    thinking: true    # output format CODE: ... CODE END
+    note: not the Qwen2.5-based release evaluated in the VeriThoughts paper
+
+  - name: rtlcoder-6.7b
+    ollama_id: a02793d19838
+    role: 2024 Verilog reference
+    base: DeepSeek-Coder-6.7B
+    params: 6.7B
+    source: hf ishorn5/RTLCoder-Deepseek-v1.1 (converted)
+    quant: Q4_K_M
+    licence: Apache-2.0
+    thinking: false
+    note: plain-text template (no chat markers), as used by its authors; outputs plain Verilog
+
+  - name: gemma4:12b
+    ollama_id: 6114515d63c1
+    role: general model, other family (Google)
+    base: Gemma 4
+    params: 12B
+    source: Ollama library
+    quant: Q4_K_M
+    licence: TODO check
+    thinking: true 
+
+  - name: gpt-oss:20b
+    ollama_id: f38aa0c53da5
+    role: general reasoning model, other family (OpenAI)
+    base: gpt-oss (mixture of experts)
+    params: 21B total, about 3.6B active
+    source: Ollama library
+    quant: MXFP4 (only format released)
+    licence: Apache-2.0
+    thinking: true

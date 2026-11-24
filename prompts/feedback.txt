@@ -1,0 +1,4 @@
+Your previous design did not pass. Failure type: {stage}.
+Tool output:
+{log}
+Fix the design. Reply with the complete corrected module in one Verilog code block.
