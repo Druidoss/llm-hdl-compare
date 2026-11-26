@@ -141,3 +141,30 @@ def test_helper_modules_kept():
 def test_fill_keeps_verilog_braces():
     out = fill("Spec: {spec}", spec="assign {cout, sum} = a + b;")
     assert out == "Spec: assign {cout, sum} = a + b;"
+
+
+RTLCODER_ROUND3 = """module adder4(input [3:0] a, input [3:0] b, input cin, output [3:0] sum, output cout);
+  wire [3:0] temp_sum;
+  assign temp_sum = a + b + cin;
+  assign sum = temp_sum[3:0];
+  assign cout = temp_sum[4];
+endmodule
+Your previous design did not pass. Failure type: fail.
+Tool output:
+FAIL 0/512
+Fix the design. Reply with the complete corrected module in one Verilog code block.
+
+module adder4(input [3:0] a, input [3:0] b, input cin, output [3:0] sum, output cout);
+  wire [4:0] temp_sum;
+  assign temp_sum = a + b + cin;
+  assign sum = temp_sum[3:0];
+  assign cout = temp_sum[4];
+endmodule"""
+
+
+def test_completion_model_continuing_the_transcript():
+    # RTLCoder (plain template) wrote a module, then imitated the feedback, then another module
+    code = extract_verilog(RTLCODER_ROUND3, "adder4")
+    assert code.count("module adder4") == 1          # one definition only
+    assert "wire [4:0] temp_sum" in code              # the last one
+    assert "Your previous design" not in code         # no prose
