@@ -1,9 +1,9 @@
 # Independent Comparison of Open-Source LLMs for Verilog Circuit Design and Synthesis
 
-Final-year engineering project, Daniel Szuflicki (supervisor: Rajkumar Sarma).
+Final-year Electronic&Computer engineering project, Daniel Szuflicki (supervisor: Rajkumar Sarma).
 
-Can a small open-source large language model (LLM), running on one consumer graphics card,
-design working digital circuits in Verilog? And when it does, is the hardware any good?
+How good are small open-source large language models (LLM), running on one consumer graphics card,
+at designing working digital circuits in Verilog? Does it make sense to repeat simulation runs to improve performance/correctness?
 This repository holds the benchmark harness, the tasks and the results.
 
 - **Install and reproduce the benchmark:** [section 5](#5-reproduce-the-benchmark) below.
@@ -13,7 +13,7 @@ This repository holds the benchmark harness, the tasks and the results.
 
 ## 1. What the project measures
 
-Each model gets a plain-English specification and a fixed module header, and must write the
+Each model gets a specification in plain English and a fixed module header, and must write the
 Verilog module. The harness then checks the design automatically and, if it is wrong, tells the
 model what the tools reported and asks again, for up to 5 prompts in total.
 
