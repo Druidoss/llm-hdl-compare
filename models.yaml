@@ -67,11 +67,11 @@ models:
     #thinking: false
     #note: plain-text template (no chat markers), as used by its authors; outputs plain Verilog
 
-   - name: deepseek-coder:6.7b
+  - name: deepseek-coder:6.7b-instruct-q4_K_M
     ollama_id: 
     role: 
-    base: deepseek-coder:6.7b
-    params: 12B
+    base: deepseek-coder:6.7b-instruct-q4_K_M
+    params: 6.7B
     source: Ollama library
     quant: Q4_K_M
     licence: 
