@@ -1,0 +1,6 @@
+A Moore finite-state machine that detects the bit sequence 1011 on the serial input in.
+One bit of in is sampled on every rising edge of clk.
+detected is 1 for exactly one clock cycle: the cycle that starts at the rising edge on which the final 1 of 1011 was sampled. Otherwise detected is 0.
+detected depends only on the current state (Moore machine), not directly on in.
+Overlapping sequences count: the input 1011011 produces two detections.
+rst is a synchronous, active-high reset: on a rising edge with rst = 1 the machine returns to its initial state (no bits seen) and detected is 0.

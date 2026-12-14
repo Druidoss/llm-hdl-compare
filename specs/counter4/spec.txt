@@ -1,0 +1,4 @@
+A 4-bit up counter with a synchronous, active-high reset.
+On every rising edge of clk: if rst is 1, count becomes 0; otherwise count increases by 1.
+After 15 the count wraps around to 0.
+The reset only takes effect on a rising clock edge: changing rst between clock edges must not change count.
